@@ -60,15 +60,21 @@ func (q *Queries) CreatedEntry(ctx context.Context, arg CreatedEntryParams) (Ent
 }
 
 const listEntriesByAccount = `-- name: ListEntriesByAccount :many
-SELECT id, transaction_id, account_id, direction, amount, currency, created_at from entries
-WHERE account_id=@account_id
-AND id<@before_id
+SELECT id, transaction_id, account_id, direction, amount, currency, created_at FROM entries
+WHERE account_id = $1
+AND id < $2
 ORDER BY id DESC
-LIMIT $1
+LIMIT $3
 `
 
-func (q *Queries) ListEntriesByAccount(ctx context.Context, pageSize int32) ([]Entry, error) {
-	rows, err := q.db.Query(ctx, listEntriesByAccount, pageSize)
+type ListEntriesByAccountParams struct {
+	AccountID uuid.UUID `json:"account_id"`
+	BeforeID  int64     `json:"before_id"`
+	PageSize  int32     `json:"page_size"`
+}
+
+func (q *Queries) ListEntriesByAccount(ctx context.Context, arg ListEntriesByAccountParams) ([]Entry, error) {
+	rows, err := q.db.Query(ctx, listEntriesByAccount, arg.AccountID, arg.BeforeID, arg.PageSize)
 	if err != nil {
 		return nil, err
 	}

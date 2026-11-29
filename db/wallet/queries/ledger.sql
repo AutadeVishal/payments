@@ -9,9 +9,9 @@ VALUES ($1,$2,$3,$4,$5)
 RETURNING *;
 
 -- name: ListEntriesByAccount :many
-SELECT * from entries
-WHERE account_id=@account_id
-AND id<@before_id
+SELECT id, transaction_id, account_id, direction, amount, currency, created_at FROM entries
+WHERE account_id = @account_id
+AND id < @before_id
 ORDER BY id DESC
 LIMIT @page_size;
 
