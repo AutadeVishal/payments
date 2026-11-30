@@ -1,4 +1,4 @@
-// this is wallet service  : accounts ,balances and ledger
+// this is wallet repo layer  : accounts ,balances and ledger
 package wallet
 
 import (

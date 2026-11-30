@@ -14,7 +14,7 @@ import (
 func NewPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
 	cfg, err := pgxpool.ParseConfig(dsn)
 	if err != nil {
-		return nil, fmt.Errorf("postgres: parse dsn: %w,err")
+		return nil, fmt.Errorf("postgres: parse dsn: %w", err)
 	}
 	cfg.MinConns = 2
 	cfg.MaxConns = 10
